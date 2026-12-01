@@ -28,10 +28,10 @@ At the review threshold ({{review_threshold}}), {{auto_share}} of photos are aut
 
 Scoring set ({{n_test}} photos, `{{test_csv}}`), timed end to end (reading files, EXIF, cropping, every model, writing the CSV), mean of 3 runs:
 
-| Mode | Kaggle {{gpu_name}} GPU | Kaggle CPU notebook ({{cpu_count}} cores) | Models | CV macro F1 |
-|---|---|---|---|---|
-| default | {{t_gpu_full}} s ({{ms_per_photo_full}} ms/photo) | - | ConvNeXt-S + EVA02-L + BioCLIP-2, {{params_full_m}} M parameters | {{cv_f1}} |
-| `--fast` | {{t_gpu_fast}} s ({{ms_per_photo_fast}} ms/photo) | {{t_cpu_fast}} s | ConvNeXt-S + BioCLIP-2, {{params_fast_m}} M parameters | {{fast_cv_f1}} |
+| Mode | Kaggle {{gpu_name}} GPU | Models | CV macro F1 |
+|---|---|---|---|
+| default | {{t_gpu_full}} s ({{ms_per_photo_full}} ms/photo) | ConvNeXt-S + EVA02-L + BioCLIP-2, {{params_full_m}} M parameters | {{cv_f1}} |
+| `--fast` | {{t_gpu_fast}} s ({{ms_per_photo_fast}} ms/photo) | ConvNeXt-S + BioCLIP-2, {{params_fast_m}} M parameters | {{fast_cv_f1}} |
 
 Predicted classes on the scoring set: {{test_counts}}. `submission.csv` in this repo is the default-mode output.
 

@@ -28,10 +28,10 @@ At the review threshold (0.86), 66.4% of photos are auto-labelled with 95.0% acc
 
 Scoring set (1,410 photos, `Snapshot_WI-Oh_Deer_test-v1u.csv`), timed end to end (reading files, EXIF, cropping, every model, writing the CSV), mean of 3 runs:
 
-| Mode | Kaggle Tesla T4 GPU | Kaggle CPU notebook (n/a cores) | Models | CV macro F1 |
-|---|---|---|---|---|
-| default | 287.0 s (204 ms/photo) | - | ConvNeXt-S + EVA02-L + BioCLIP-2, 658 M parameters | 0.864 |
-| `--fast` | 63.1 s (45 ms/photo) | n/a s | ConvNeXt-S + BioCLIP-2, 354 M parameters | 0.846 |
+| Mode | Kaggle Tesla T4 GPU | Models | CV macro F1 |
+|---|---|---|---|
+| default | 287.0 s (204 ms/photo) | ConvNeXt-S + EVA02-L + BioCLIP-2, 658 M parameters | 0.864 |
+| `--fast` | 63.1 s (45 ms/photo) | ConvNeXt-S + BioCLIP-2, 354 M parameters | 0.846 |
 
 Predicted classes on the scoring set: ADULT_ANTLERLESS 803, ADULT_ANTLERED 388, YOUNG_ANTLERLESS 219. `submission.csv` in this repo is the default-mode output.
 
