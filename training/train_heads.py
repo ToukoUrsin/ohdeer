@@ -43,7 +43,8 @@ def fit(X, y, groups, name, C_=0.5, strat=False):
 Xe = l2(np.load(E + '/eva02L448_crop.npy'))[ti]
 fit(Xe, (tr.age_status + '_' + tr.antler_status).values, tr.b, 'main_eva02L', strat=True)
 # extras on BioCLIP-2 (whole frame + crop)
-Xb = np.hstack([l2(np.load(E + '/bioclip2_full.npy')), l2(np.load(E + '/bioclip2_crop.npy'))])
+SFX = os.environ.get('BIOCLIP_SUFFIX', '_noflip')  # inference uses one pass (no flip) for BioCLIP-2
+Xb = np.hstack([l2(np.load(E + f'/bioclip2_full{SFX}.npy')), l2(np.load(E + f'/bioclip2_crop{SFX}.npy'))])
 season = {12: 'winter', 1: 'winter', 2: 'winter', 3: 'spring', 4: 'spring', 5: 'spring', 6: 'summer', 7: 'summer', 8: 'summer', 9: 'fall', 10: 'fall', 11: 'fall'}
 fit(Xb[ti], tr.month.map(season).values, tr.b, 'season')
 el = [sun_elevation(datetime.strptime(t, '%Y:%m:%d %H:%M:%S'), la, lo) for t, la, lo in zip(tr.exif_datetime, tr.ll_lat_dd_centroid_amt, tr.ll_long_dd_centroid_amt)]

@@ -26,10 +26,14 @@ Model files (~{{weights_mb}} MB) download once from the GitHub release into `~/.
 Per class (CV): adult antlered {{f1_aa}}, adult antlerless {{f1_al}}, fawn {{f1_ya}}.
 At the review threshold ({{review_threshold}}), {{auto_share}} of photos are auto-labelled with {{auto_acc}} accuracy; the rest are flagged `needs_review` for volunteers.
 
-Scoring set ({{n_test}} photos, `{{test_csv}}`):
-- Time for the whole set, including reading files, cropping, all models and writing the CSV: **{{t_gpu_full}} s** (full) / **{{t_gpu_fast}} s** (`--fast`) on one Kaggle Tesla T4 GPU, mean of 3 runs; **{{t_cpu_fast}} s** with `--fast` on the {{cpu_count}}-core Kaggle CPU notebook.
-- Compute: one T4 (16 GB); peak model size {{params_m}} M parameters across the models.
-- Class counts predicted: {{test_counts}}.
+Scoring set ({{n_test}} photos, `{{test_csv}}`), timed end to end (reading files, EXIF, cropping, every model, writing the CSV), mean of 3 runs:
+
+| Mode | Kaggle {{gpu_name}} GPU | Kaggle CPU notebook ({{cpu_count}} cores) | Models | CV macro F1 |
+|---|---|---|---|---|
+| default | {{t_gpu_full}} s ({{ms_per_photo_full}} ms/photo) | - | ConvNeXt-S + EVA02-L + BioCLIP-2, {{params_full_m}} M parameters | {{cv_f1}} |
+| `--fast` | {{t_gpu_fast}} s ({{ms_per_photo_fast}} ms/photo) | {{t_cpu_fast}} s | ConvNeXt-S + BioCLIP-2, {{params_fast_m}} M parameters | {{fast_cv_f1}} |
+
+Predicted classes on the scoring set: {{test_counts}}. `submission.csv` in this repo is the default-mode output.
 
 ## Extra predictions (every photo gets every column)
 
@@ -42,6 +46,8 @@ Scoring set ({{n_test}} photos, `{{test_csv}}`):
 | `vigilant` | head up and alert vs feeding/walking | same | {{acc_vig}} | {{base_vig}} |
 | `exif_datetime`, `exif_temp_f`, `burst_pos` | camera clock, temperature stamp, frame in the 3-shot burst | read from EXIF | exact | - |
 | `sun_elevation_deg`, `light_from_clock` | sun angle at the camera when the photo was taken | NOAA solar formula | ~0.5° | - |
+
+Checks on the scoring set itself, which has no antler/age labels but does have the month and timestamps: `season` matches the month on {{test_season_acc}} of photos (majority {{test_season_base}}); `light` matches the sun-clock label on {{test_light_acc}} (majority {{test_light_base}}); {{test_snow_summer}} of {{test_summer_n}} June-August photos are called snowy; {{test_spots_oct_may}} of {{test_spotted_n}} spotted-coat calls fall outside June-September.
 
 Snow, spots and alertness have no ground truth in the competition data; their labels are machine labels on training photos only (never on the scoring set), so their accuracy is agreement with that labeller.
 

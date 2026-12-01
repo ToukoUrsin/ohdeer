@@ -121,7 +121,7 @@ def predict(images, meta=None, locs=None, fast=False, extras=True, device='auto'
             if extras:
                 for key, store in (('bc', emb_bc_crop), ('full', emb_bc_full)):
                     x = b[key].to(dev)
-                    store.append((bc.encode_image(x) + bc.encode_image(torch.flip(x, [3]))).float().cpu().numpy())
+                    store.append(bc.encode_image(x).float().cpu().numpy())
     lg = np.concatenate(logits)
     lp = lg - lg.max(1, keepdims=True); lp = lp - np.log(np.exp(lp).sum(1, keepdims=True))
     if not fast:
