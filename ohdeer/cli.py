@@ -11,7 +11,7 @@ def main(argv=None):
     p.add_argument('--locs', help='camera locations CSV (camera_location_seq_no, lat, long) -> sun elevation per photo')
     p.add_argument('--out', default='predictions.csv', help='full per-photo table')
     p.add_argument('--submission', help='also write the 3-column Kaggle submission.csv')
-    p.add_argument('--fast', action='store_true', help='one model only (about 2x faster, ~1.5 F1 points lower in our CV)')
+    p.add_argument('--fast', action='store_true', help='skip EVA02-L (about 4.5x faster on a T4, 1.8 macro-F1 points lower in our CV)')
     p.add_argument('--no-extras', action='store_true', help='skip season/light/snow/fawn/vigilance heads')
     p.add_argument('--device', default='auto', help='auto | cpu | cuda')
     p.add_argument('--batch-size', type=int, default=32)

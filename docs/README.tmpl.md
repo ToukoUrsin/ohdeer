@@ -10,7 +10,7 @@ ohdeer predict Snapshot_WI-Oh_Deer_Photos_Test \
   --meta Snapshot_WI-Oh_Deer_test-v1u.csv --locs Snapshot_WI-Oh_Deer_locs-v2.csv \
   --out predictions.csv --submission submission.csv
 ```
-Model files (~{{weights_mb}} MB) download once from the GitHub release into `~/.cache/ohdeer`. Add `--fast` for the single-model mode, `--device cpu` to force CPU.
+On first run the tool downloads its own model files (~{{weights_mb}} MB) from the GitHub release into `~/.cache/ohdeer`, and the pretrained EVA02-L and BioCLIP-2 backbones (~2.5 GB) from Hugging Face; `--fast` skips EVA02-L. Add `--fast` for the single-model mode, `--device cpu` to force CPU.
 
 ## Results
 

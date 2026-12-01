@@ -35,6 +35,7 @@ n = {
     'test_light_acc': pct((p.light == p.light_from_clock).mean()), 'test_light_base': pct(p.light_from_clock.value_counts(normalize=True).max()),
     'test_snow_summer': int(((p.snow == 'snow') & (p.month.isin([6, 7, 8]))).sum()), 'test_summer_n': int(p.month.isin([6, 7, 8]).sum()),
     'test_spots_oct_may': int(((p.fawn_spots == 'spotted') & (~p.month.isin([6, 7, 8, 9]))).sum()), 'test_spotted_n': int((p.fawn_spots == 'spotted').sum()),
+    'cpu_part': (f', {mean(tc, "fast")} s on a {tc["cpus"]}-core Kaggle CPU notebook') if tc else '',
     'weights_mb': round(sum(os.path.getsize(os.path.join(R, 'weights', f)) for f in os.listdir(os.path.join(R, 'weights'))) / 1e6) if os.path.isdir(os.path.join(R, 'weights')) else 'n/a',
 }
 json.dump(n, open(os.path.join(ROOT, 'numbers.json'), 'w'), indent=1)
