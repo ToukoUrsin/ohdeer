@@ -2,7 +2,7 @@
 
 Tells you, for every Snapshot Wisconsin deer photo, whether the deer is an antlered adult, an antlerless adult or a fawn, plus season, light, snow, spotted coat and alert posture.
 
-**Macro F1 {{cv_f1}}** (5-fold, grouped by camera trigger, on the 4,880 labelled photos) against **{{baseline_f1}}** for the best no-image baseline (month + box size). Entry for the Kaggle hackathon [Snapshot Wisconsin: Oh Deer](https://www.kaggle.com/competitions/snapshot-wi-oh-deer).
+**Macro F1 {{cv_f1}}** (5-fold, grouped by camera trigger, on the 4,880 labelled photos) against **{{baseline_f1}}** for the best no-image baseline (month + box size). Entry for the Kaggle hackathon [Snapshot Wisconsin: Oh Deer](https://www.kaggle.com/competitions/snapshot-wi-oh-deer): [the submitted writeup](https://www.kaggle.com/competitions/snapshot-wi-oh-deer/writeups/new-writeup-1796155209862) (text in [`docs/WRITEUP.md`](docs/WRITEUP.md)), predictions in [`submission.csv`](submission.csv).
 
 ```bash
 pip install git+https://github.com/ToukoUrsin/ohdeer
